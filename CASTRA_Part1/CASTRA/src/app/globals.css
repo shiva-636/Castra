@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-elevated: #f5f2eb;
+  --surface-muted: #efece4;
+  --ink: #1f1e1d;
+  --ink-secondary: #57534e;
+  --ink-muted: #78716c;
+  --border: #e5e1d8;
+  --border-strong: #d4cec2;
+
+  --accent: #c96442;
+  --accent-hover: #b55434;
+  --accent-soft: #f9ebe4;
+  --accent-text: #9e4729;
+
+  --sage: #3e7b5b;
+  --sage-soft: #e9f2ed;
+  --amber: #a86b18;
+  --amber-soft: #faf0de;
+  --crimson: #b4433c;
+  --crimson-soft: #faeae9;
+  --slate-accent: #3d6085;
+  --slate-soft: #e9eff5;
+
+  --shadow-subtle: 0 1px 2px rgba(31, 30, 29, 0.04);
+  --shadow-card: 0 2px 8px -2px rgba(31, 30, 29, 0.05), 0 1px 2px rgba(31, 30, 29, 0.03);
+  --shadow-elevated: 0 12px 32px -8px rgba(31, 30, 29, 0.1), 0 2px 6px rgba(31, 30, 29, 0.04);
+}
+
+.dark {
+  --bg: #171614;
+  --surface: #211f1c;
+  --surface-elevated: #2a2824;
+  --surface-muted: #34312c;
+  --ink: #f3f0ea;
+  --ink-secondary: #c7c0b5;
+  --ink-muted: #938b7f;
+  --border: #322f2a;
+  --border-strong: #46423b;
+
+  --accent: #d47350;
+  --accent-hover: #df8261;
+  --accent-soft: rgba(212, 115, 80, 0.16);
+  --accent-text: #e89677;
+
+  --sage: #5ea17e;
+  --sage-soft: rgba(94, 161, 126, 0.16);
+  --amber: #d49b44;
+  --amber-soft: rgba(212, 155, 68, 0.16);
+  --crimson: #d96b64;
+  --crimson-soft: rgba(217, 107, 100, 0.16);
+  --slate-accent: #6c95be;
+  --slate-soft: rgba(108, 149, 190, 0.16);
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --shadow-elevated: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  .castra-card {
+    @apply bg-surface border border-border rounded-lg shadow-card transition-colors;
+  }
+
+  .castra-card-hover {
+    @apply castra-card hover:border-border-strong hover:shadow-elevated transition-all duration-200;
+  }
+
+  .castra-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-4 py-2 text-sm font-medium text-white shadow-subtle transition-all duration-150 hover:bg-accent-hover active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .castra-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-surface border border-border px-4 py-2 text-sm font-medium text-ink shadow-subtle transition-all duration-150 hover:bg-elevated hover:border-border-strong disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .castra-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-3 py-1.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-elevated hover:text-ink;
+  }
+
+  .castra-input {
+    @apply w-full rounded-sm border border-border bg-surface px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent-soft;
+  }
+
+  .castra-label {
+    @apply block text-xs font-medium uppercase tracking-wider text-ink-muted mb-1.5;
+  }
+
+  .castra-badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium border border-transparent;
+  }
+
+  .font-editorial {
+    font-family: var(--font-serif), Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Markdown prose overrides */
+.castra-prose h1,
+.castra-prose h2,
+.castra-prose h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  color: var(--ink);
+  font-weight: 600;
+  margin-top: 1.25em;
+  margin-bottom: 0.45em;
+}
+.castra-prose p,
+.castra-prose li {
+  color: var(--ink-secondary);
+  line-height: 1.7;
+  margin-bottom: 0.65em;
+}
+.castra-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.castra-prose code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875em;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+  color: var(--ink);
+}
+.castra-prose pre {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  overflow-x: auto;
+  margin: 0.75em 0;
+}
+.castra-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
