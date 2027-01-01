@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: castra-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-castra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-castra_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-castra}
+    ports:
+      - "5432:5432"
+    volumes:
+      - castra_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-castra} -d ${POSTGRES_DB:-castra}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  judge-sandbox:
+    build:
+      context: ./judge-worker
+      dockerfile: Dockerfile
+    image: castra-judge:latest
+    profiles:
+      - build-only
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: castra-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-castra}:${POSTGRES_PASSWORD:-castra_dev_password}@postgres:5432/${POSTGRES_DB:-castra}?schema=public
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      JUDGE_ENGINE: ${JUDGE_ENGINE:-judge0}
+      JUDGE0_API_URL: ${JUDGE0_API_URL:-}
+      JUDGE0_API_KEY: ${JUDGE0_API_KEY:-}
+      JUDGE0_API_HOST: ${JUDGE0_API_HOST:-}
+      ENABLE_DEV_OUTBOX: "false"
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-CASTRA <noreply@castra.local>}
+    ports:
+      - "3000:3000"
+
+volumes:
+  castra_pgdata:
